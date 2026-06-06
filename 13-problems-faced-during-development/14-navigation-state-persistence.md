@@ -10,7 +10,7 @@ This is frustrating because:
 2. The user may have filled in a comment that is now lost
 3. The user may not remember exactly where they were
 
-From a user experience perspective, losing navigation state feels like the application has "forgotten" the user. For a premium application targeting 1 crore downloads, this is unacceptable.
+From a user experience perspective, losing navigation state feels like the application has "forgotten" the user. For a production application targeting high download volume, this is unacceptable.
 
 ## The Solution: Persist Navigation State to AsyncStorage
 

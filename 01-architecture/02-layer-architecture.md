@@ -36,7 +36,7 @@ flowchart LR
         MED[Media Service]
     end
     subgraph EXT["External"]
-        REST["REST API\nLaravel Backend"]
+        REST["REST API\nBackend Server"]
         FS["Firestore\nReal-time Chat"]
         FCM["FCM\nPush Notifications"]
         GOOG["Google OAuth"]

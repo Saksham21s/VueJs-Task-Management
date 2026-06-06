@@ -42,7 +42,7 @@ flowchart TD
     end
 
     subgraph External["External Systems"]
-        N["REST API Backend<br/><small>Laravel/PHP backend</small>"]
+        N["REST API Backend<br/><small>Backend API server</small>"]
         O["Firebase Cloud Firestore<br/><small>Scalable real-time chat infrastructure</small>"]
         P["Firebase Cloud Messaging<br/><small>Push notification infrastructure</small>"]
         Q["Google OAuth<br/><small>Social authentication</small>"]
@@ -99,8 +99,8 @@ Stateless singleton objects that wrap external dependencies. They are pure I/O -
 
 | Technology | Version | Why This Choice | Alternative Considered |
 |-----------|---------|-----------------|----------------------|
-| React Native | 0.81.5 | Cross-platform from single codebase, mature ecosystem | Flutter (larger bundle, smaller RN ecosystem) |
-| Expo | 54 | Managed build pipeline, OTA updates, EAS builds | bare RN (more control, more maintenance) |
+| React Native | latest | Cross-platform from single codebase, mature ecosystem | Flutter (larger bundle, smaller RN ecosystem) |
+| Expo | latest | Managed build pipeline, OTA updates, EAS builds | bare RN (more control, more maintenance) |
 | TanStack Query | 5.x | Built-in cache, pagination, retry, optimistic updates | Redux Toolkit Query (more opinionated) |
 | Zustand | 5.x | Lightweight, no boilerplate, persist middleware, TypeScript-first | React Context (performance issues at scale), Redux (too much boilerplate) |
 | React Navigation | 6.x | Industry standard, deep linking, native transitions | react-native-navigation (less flexible) |
@@ -227,7 +227,7 @@ sequenceDiagram
     participant Nav
 
     User->>App: Opens app
-    App->>Fonts: Load custom fonts (Open Sans, Raleway)
+    App->>Fonts: Load custom fonts (PrimaryFont, SecondaryFont)
     App->>Splash: Show splash screen (minimum 2 seconds)
     App->>Auth: Check for existing token
     Auth->>SecureStore: Read auth_token

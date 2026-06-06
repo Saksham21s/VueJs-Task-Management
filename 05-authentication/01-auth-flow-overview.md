@@ -60,9 +60,9 @@ flowchart TD
 | Endpoint | Method | Purpose | Request Body | Response |
 |----------|--------|---------|-------------|----------|
 | `auth/login` | POST | Email/password authentication | `{ email, password, timezone, g-recaptcha-response }` | `{ token, user }` |
-| `v3/auth/register` | POST | New user registration | `{ first_name, last_name, email, password, ... }` | `{ user }` |
-| `v3/auth/google/login` | POST | Google OAuth token exchange | `{ access_token, timezone }` | `{ token, user }` |
-| `v3/auth/verify-email/{userId}` | POST | Email OTP verification | `{ email, otp: [] }` | Success confirmation |
+| `/api/auth/register` | POST | New user registration | `{ first_name, last_name, email, password, ... }` | `{ user }` |
+| `/api/auth/google/login` | POST | Google OAuth token exchange | `{ access_token, timezone }` | `{ token, user }` |
+| `/api/auth/verify-email/{userId}` | POST | Email OTP verification | `{ email, otp: [] }` | Success confirmation |
 | `auth/check-email` | POST | Check if email exists | `{ email }` | `{ exists: bool }` |
 | `forgot-password` | POST | Initiate password reset | `{ email }` | Reset email sent |
 | `reset-password` | POST | Complete password reset | `{ token, password }` | Success confirmation |

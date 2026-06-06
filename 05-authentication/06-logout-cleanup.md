@@ -63,7 +63,7 @@ const logout = useCallback(async () => {
     // Step 2: Clear all AsyncStorage
     // ----------------------------------------------------------------
     // This removes:
-    //   - Cached user profile (lita_user)
+    //   - Cached user profile (cached_user)
     //   - All TanStack Query persisted cache
     //   - Navigation state (prevents restoring old nav)
     //   - UI preferences (warnings dismissed, etc.)

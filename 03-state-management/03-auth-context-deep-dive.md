@@ -45,7 +45,7 @@ flowchart LR
     end
 
     subgraph TIER3["Tier 3: AsyncStorage (User only)"]
-        E[lita_user key]
+        E[cached_user key]
         F[Non-sensitive profile data]
     end
 
@@ -99,7 +99,7 @@ const hydrate = async () => {
     // 1. Read token from SecureStore (parallelized with user data)
     const [savedToken, savedUser] = await Promise.all([
       SecureStore.getItemAsync('auth_token'),
-      AsyncStorage.getItem('lita_user'),
+      AsyncStorage.getItem('cached_user'),
     ]);
 
     if (savedToken) {

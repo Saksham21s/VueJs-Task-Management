@@ -231,16 +231,11 @@ SplashScreen.preventAutoHideAsync();
 
 // 2. Load custom fonts
 const [fontsLoaded] = useFonts({
-  'OpenSans-Regular': require('./assets/fonts/OpenSans-Regular.ttf'),
-  'OpenSans-Medium': require('./assets/fonts/OpenSans-Medium.ttf'),
-  'OpenSans-SemiBold': require('./assets/fonts/OpenSans-SemiBold.ttf'),
-  'OpenSans-Bold': require('./assets/fonts/OpenSans-Bold.ttf'),
-  'Raleway-Regular': require('./assets/fonts/Raleway-Regular.ttf'),
-  'Raleway-Medium': require('./assets/fonts/Raleway-Medium.ttf'),
-  'Raleway-SemiBold': require('./assets/fonts/Raleway-SemiBold.ttf'),
-  'Raleway-Bold': require('./assets/fonts/Raleway-Bold.ttf'),
-  'MuseoSans-700': require('./assets/fonts/MuseoSans-700.otf'),
-  'MuseoSans-400': require('./assets/fonts/MuseoSans-400.ttf'),
+  'Primary-Regular': require('./assets/fonts/primary-regular.ttf'),
+  'Primary-Bold': require('./assets/fonts/primary-bold.ttf'),
+  'Secondary-Regular': require('./assets/fonts/secondary-regular.ttf'),
+  'Secondary-SemiBold': require('./assets/fonts/secondary-semibold.ttf'),
+  // Additional font variants loaded as needed
 });
 
 // 3. Only render after fonts are loaded

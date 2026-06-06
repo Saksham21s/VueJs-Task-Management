@@ -157,33 +157,26 @@ sequenceDiagram
 
 **Solution**: When a message is deleted, the REST API returns the updated message list. The cache is invalidated. The Firebase listener picks up the deletion as a `onChildRemoved` event. If the user was in the room when deletion happened, the message disappears in real-time.
 
-## Cost Analysis at Scale
+## Cost Considerations at Scale
 
-| Scale | Conversations | Messages/Day | Firebase Reads | Firebase Storage | Est. Monthly Cost |
-|-------|---------------|--------------|----------------|------------------|-------------------|
-| 10k MAU | 50k | 500k | 15M | 5GB | ~$50 |
-| 100k MAU | 500k | 5M | 150M | 50GB | ~$500 |
-| 1M MAU | 5M | 50M | 1.5B | 500GB | ~$5000+ |
+When choosing a chat infrastructure, evaluate these cost factors:
 
-### Cost Optimization Strategies
+### Infrastructure Options
 
-| Strategy | Savings | Implementation Complexity |
-|----------|---------|--------------------------|
-| Reduce Firebase reads with local caching | 40-60% | Low — cache last 100 messages in AsyncStorage |
-| Batch Firebase writes (write every 500ms, not per-message) | 60-80% write reduction | Medium — batch timer logic |
-| Switch to Cloud Firestore (pay-per-operation, not bandwidth) | Varies | High — different data modeling, but better pricing at scale |
-| Use a dedicated chat provider (Stream, Sendbird) at 1M MAU | Usually lower than Firebase | Medium — migration effort |
-| Direct WebSocket server (custom Go/Node.js) | Lowest cost at extreme scale | Very high — build and maintain infrastructure |
+| Approach | Best For | Considerations |
+|----------|----------|----------------|
+| Firebase Realtime Database | Early stage (<100k MAU) | Simple setup, predictable pricing, pay-as-you-grow |
+| Firebase Cloud Firestore | Medium scale | Better querying, auto-scaling, different pricing model |
+| Dedicated chat provider (Stream, Sendbird) | Growth stage | Higher monthly cost but lower engineering overhead |
+| Custom WebSocket server | Extreme scale | Maximum control, highest engineering investment |
 
-At 1M MAU, the Firebase costs become significant. At this scale, migrating to a dedicated chat infrastructure (Stream Chat, Sendbird) or building a custom WebSocket server is recommended.
-
-### Senior Engineering Perspective
+### Senior Engineering Questions
 
 A Staff-level engineer evaluating this architecture would ask:
-1. "What is the per-user cost of chat?" (10k MAU = $0.005/user, 1M MAU = $0.005/user — linear scaling)
-2. "What is the P99 latency for message delivery?" (Currently ~200ms, target <100ms at scale)
-3. "What is the durability guarantee?" (REST API ensures no message loss even if Firebase fails)
-4. "What is the failover strategy if Firebase goes down?" (Messages queue in AsyncStorage, sync when Firebase recovers)
+1. "What is the per-user cost of chat at our target scale?"
+2. "What is the P99 latency for message delivery?"
+3. "What is the durability guarantee — can messages be lost?"
+4. "What is the failover strategy if the primary chat service goes down?"
 
 ## Related Documents
 

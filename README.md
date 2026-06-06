@@ -1,6 +1,14 @@
 # Social Platform Application -- Engineering Architecture & Developer Documentation
 
-> **Note on Confidentiality:** The actual app name, branding, and proprietary implementation details have been abstracted or replaced with educational placeholders in this documentation. The architecture, design patterns, and engineering decisions described here are drawn from a real, production-grade React Native social media application that is currently live and serving users. Built on the same architectural patterns documented throughout this guide, the production app achieved over 50,000 downloads within the first three months of launch.
+> **🔒 Confidentiality & Integrity Pledge**  
+> This repository is **purely educational documentation**. It contains NO actual source code, NO proprietary business logic, NO real API credentials or tokens, and NO confidential company data from any organization.  
+>  
+> - All app names, product names, and branding have been **replaced with generic placeholders**  
+> - All code snippets are **simplified educational examples** demonstrating patterns — they are not real production code  
+> - All architecture decisions are presented as **teaching content** for developers learning React Native patterns  
+> - No real API endpoints, server URLs, database schemas, or infrastructure details from any production system are included  
+>  
+> *If you recognize patterns that resemble a specific application, that is because well-architected React Native apps share common solutions to common problems — not because this repo contains leaked code.*
 
 ---
 
@@ -29,7 +37,7 @@
 
 ## What Is This Repository?
 
-This repository contains the complete frontend source code for a **production-grade React Native social media application** built with Expo. It is designed to be a full-featured platform where users can create posts with media, follow and connect with other users, engage in real-time chat, receive push notifications, discover content through feeds and hashtags, and build their social network.
+This repository contains architectural documentation for a **production-grade React Native social media application** built with Expo. It is designed to be a full-featured platform where users can create posts with media, follow and connect with other users, engage in real-time chat, receive push notifications, discover content through feeds and hashtags, and build their social network.
 
 The application follows a **feature-first, three-layer architecture** that separates presentation, business logic, and service layers. This architectural choice ensures that the codebase remains maintainable as it scales, testable at every level, and easy for multiple developers to work on simultaneously.
 
@@ -1013,21 +1021,22 @@ The design system is built on a token-based architecture. All visual properties 
 ```typescript
 // Design token structure
 export const colors = {
-  primary: '#D80B8C',
-  secondary: '#49627D',
-  accent: '#FCAF17',
-  background: '#FAFCFD',
-  heading: '#0f263d',
-  body: '#49627D',
-  error: '#FF4D4F',
-  success: '#52C41A',
+  // Brand Colors (example values — replace with your brand palette)
+  primary: '#BRAND_PRIMARY',
+  secondary: '#BRAND_SECONDARY',
+  accent: '#BRAND_ACCENT',
+  background: '#BG_LIGHT',
+  heading: '#TEXT_DARK',
+  body: '#TEXT_MEDIUM',
+  error: '#ERROR_RED',
+  success: '#SUCCESS_GREEN',
 };
 
 export const fonts = {
-  bold: 'OpenSans-Bold',
-  semiBold: 'OpenSans-SemiBold',
-  medium: 'OpenSans-Medium',
-  regular: 'OpenSans-Regular',
+  bold: 'PrimaryFont-Bold',
+  semiBold: 'PrimaryFont-SemiBold',
+  medium: 'PrimaryFont-Medium',
+  regular: 'PrimaryFont-Regular',
 };
 
 export const spacing = {
@@ -1266,7 +1275,7 @@ While this repository is the frontend, understanding the backend API contract is
 
 | Layer | Technology | Purpose | Key Doc |
 |-------|-----------|---------|---------|
-| Framework | React Native 0.81.5 / Expo 54 | Cross-platform mobile runtime | [Architecture](./01-architecture/01-overview.md) |
+| Framework | React Native / Expo | Cross-platform mobile runtime | [Architecture](./01-architecture/01-overview.md) |
 | Language | JavaScript (JS) with TypeScript patterns | Application logic | [Layer Architecture](./01-architecture/02-layer-architecture.md) |
 | Navigation | React Navigation 6 | Stack, tab, and deep linking | [Routing](./02-navigation/01-routing-architecture.md) |
 | Server State | TanStack Query 5 | API caching, pagination, synchronization | [Cache Strategy](./03-state-management/01-react-query-cache-strategy.md) |
@@ -1279,7 +1288,7 @@ While this repository is the frontend, understanding the backend API contract is
 | HTTP | Axios | API communication with interceptors | [API Client](./04-api-services/01-api-client-architecture.md) |
 | Lists | @shopify/flash-list | High-performance list rendering | [FlashList](./09-performance/02-flash-list-optimization.md) |
 | Maps | react-native-maps | Geographic features | [Regional Feed](./06-features/01-feed/03-regional-feed.md) |
-| Fonts | expo-font (Open Sans, Raleway) | Typography system | [Design Tokens](./07-ui-design-system/01-design-tokens.md) |
+| Fonts | expo-font (PrimaryFont, SecondaryFont) | Typography system | [Design Tokens](./07-ui-design-system/01-design-tokens.md) |
 | Testing | Jest + React Native Testing Library | Unit and hook testing | [Testing Strategy](./11-testing/01-testing-strategy.md) |
 
 ---

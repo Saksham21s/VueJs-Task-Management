@@ -122,7 +122,7 @@ persistQueryClient({
 **Cache purge mechanism**: The app automatically clears all caches every 48 hours to prevent stale data accumulation:
 
 ```typescript
-const CACHE_BUST_KEY = 'LITA_LAST_CACHE_PURGE';
+const CACHE_BUST_KEY = 'CACHE_PURGE_TIMESTAMP';
 const PURGE_INTERVAL = 1000 * 60 * 60 * 48; // 48 hours
 
 useEffect(() => {
@@ -349,8 +349,8 @@ Fonts are loaded at app startup using `expo-font` with `useFonts`. The app does 
 
 ```javascript
 const [fontsLoaded] = useFonts({
-  'OpenSans-Regular': require('./assets/fonts/OpenSans-Regular.ttf'),
-  // ... 10 font files total
+  'Primary-Regular': require('./assets/fonts/primary-regular.ttf'),
+  // ... additional font files for different weights and styles
 });
 
 if (!fontsLoaded) return null;
@@ -363,10 +363,10 @@ The `package.json` includes overrides to patch known vulnerabilities in transiti
 ```json
 {
   "overrides": {
-    "@xmldom/xmldom": "0.8.13",
-    "follow-redirects": "1.16.0",
-    "postcss": "8.5.10",
-    "protobufjs": "7.5.5"
+    "dependency-a": "latest-patched",
+    "dependency-b": "latest-patched",
+    "dependency-c": "latest-patched",
+    "dependency-d": "latest-patched"
   }
 }
 ```

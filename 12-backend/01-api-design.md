@@ -8,7 +8,7 @@ The backend follows RESTful conventions with versioned endpoints. All responses 
 
 | Category | Base Path | Description |
 |----------|-----------|-------------|
-| Auth | `/auth`, `/v3/auth/` | Authentication and registration |
+| Auth | `/api/auth/` | Authentication and registration |
 | Posts | `/posts` | Post CRUD and interactions |
 | Users | `/user`, `/users` | User profiles and social graph |
 | Chat | `/messages` | Messaging and inbox |

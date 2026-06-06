@@ -266,7 +266,7 @@ The app registers a custom URL scheme in `app.json`:
 ```json
 {
   "expo": {
-    "scheme": "lita"
+    "scheme": "myapp"
   }
 }
 ```
@@ -280,7 +280,7 @@ The deep link handler parses the URL path and maps it to a navigation action:
 
 ```typescript
 const linking = {
-  prefixes: ['lita://', 'https://lita.app'],
+  prefixes: ['myapp://', 'https://myapp.example.com'],
   config: {
     screens: {
       PostDetail: 'post/:postId',

@@ -42,7 +42,7 @@ flowchart TD
 The app automatically clears all query caches every 48 hours to prevent stale data accumulation:
 
 ```typescript
-const CACHE_BUST_KEY = 'LITA_LAST_CACHE_PURGE';
+const CACHE_BUST_KEY = 'CACHE_PURGE_TIMESTAMP';
 const PURGE_INTERVAL = 1000 * 60 * 60 * 48; // 48 hours
 
 useEffect(() => {

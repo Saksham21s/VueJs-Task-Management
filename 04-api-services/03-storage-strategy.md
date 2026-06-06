@@ -98,8 +98,8 @@ AsyncStorage keys follow a consistent naming convention:
 
 | Key Pattern | Purpose |
 |-------------|---------|
-| `lita_user` | Cached user profile |
-| `lita_*` | Auth-related data |
+| `cached_user` | Cached user profile |
+| `user_*` | Auth-related data |
 | `NAVIGATION_STATE_V1` | Persisted navigation state (versioned) |
 | `CACHE_*` | Cache management keys |
 | `chat_warning_dismissed_{userId}` | Per-user dismissed warnings |

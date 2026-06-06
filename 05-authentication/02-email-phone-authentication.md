@@ -129,7 +129,7 @@ sequenceDiagram
         Hook-->>Screen: Field errors
         Screen->>User: Show errors
     else Passes
-        Hook->>API: POST /v3/auth/register
+        Hook->>API: POST /api/auth/register
         API-->>Hook: { user }
 
         Hook-->>Screen: Set isSuccess
@@ -161,7 +161,7 @@ flowchart TD
     OTP --> INPUT[User enters 6-digit code]
     INPUT --> CHECK{All digits entered?}
     CHECK -->|No| INPUT
-    CHECK -->|Yes| API[POST /v3/auth/verify-email/{userId}]
+    CHECK -->|Yes| API[POST /api/auth/verify-email/{userId}]
     API --> VALID{Server response}
 
     VALID -->|Success| VERIFIED[Verified Screen]

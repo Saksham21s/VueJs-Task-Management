@@ -24,7 +24,7 @@ sequenceDiagram
     Browser-->>App: Return access token
     App->>App: Close browser
 
-    App->>Backend: POST /v3/auth/google/login { access_token }
+    App->>Backend: POST /api/auth/google/login { access_token }
     Backend->>Google: Validate access token
     Google-->>Backend: User info
     Backend->>Backend: Create/find user

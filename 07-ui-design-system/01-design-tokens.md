@@ -25,39 +25,39 @@ flowchart TD
 
 ```typescript
 export const colors = {
-  // Brand Colors
-  primary: '#D80B8C',
-  primaryLight: 'rgba(216, 11, 140, 0.1)',
-  secondary: '#49627D',
-  accent: '#FCAF17',
-  blue: '#2972E2',
-  blueLight: 'rgba(41, 114, 226, 0.1)',
-  navy: '#0f263d',
+  // Brand Colors (example values — replace with your brand)
+  primary: '#BRAND_PRIMARY',
+  primaryLight: 'rgba(BRAND_PRIMARY_RGB, 0.1)',
+  secondary: '#BRAND_SECONDARY',
+  accent: '#BRAND_ACCENT',
+  blue: '#ACCENT_BLUE',
+  blueLight: 'rgba(ACCENT_BLUE_RGB, 0.1)',
+  navy: '#TEXT_DARK',
 
   // Text Colors
-  heading: '#0f263d',
-  body: '#49627D',
-  subtext: '#8190C5',
-  muted: '#9aabbc',
-  placeholder: '#C5CED9',
+  heading: '#TEXT_DARK',
+  body: '#TEXT_MEDIUM',
+  subtext: '#TEXT_SUBTLE',
+  muted: '#TEXT_MUTED',
+  placeholder: '#TEXT_PLACEHOLDER',
 
   // Surface Colors
-  background: '#FAFCFD',
+  background: '#BG_LIGHT',
   white: '#FFFFFF',
-  surface: '#FFFFFF',
-  surfaceAlt: '#F4F7FA',
-  divider: '#F0F2F5',
-  border: '#D7E1F1',
-  inputBorder: '#E2E8F0',
+  surface: '#SURFACE_WHITE',
+  surfaceAlt: '#SURFACE_ALT',
+  divider: '#DIVIDER_LIGHT',
+  border: '#BORDER_COLOR',
+  inputBorder: '#INPUT_BORDER',
 
   // Semantic Colors
-  error: '#FF4D4F',
-  success: '#52C41A',
-  warning: '#FF7A50',
-  info: '#2972E2',
+  error: '#ERROR_RED',
+  success: '#SUCCESS_GREEN',
+  warning: '#WARNING_ORANGE',
+  info: '#INFO_BLUE',
 
   // Misc
-  overlay: 'rgba(15, 38, 61, 0.6)',
+  overlay: 'rgba(OVERLAY_RGB, OVERLAY_OPACITY)',
 };
 ```
 
@@ -65,12 +65,12 @@ export const colors = {
 
 ```typescript
 export const fonts = {
-  bold: 'OpenSans-Bold',
-  semiBold: 'OpenSans-SemiBold',
-  medium: 'OpenSans-Medium',
-  regular: 'OpenSans-Regular',
-  secondaryBold: 'Raleway-Bold',
-  secondarySemiBold: 'Raleway-SemiBold',
+  bold: 'PrimaryFont-Bold',
+  semiBold: 'PrimaryFont-SemiBold',
+  medium: 'PrimaryFont-Medium',
+  regular: 'PrimaryFont-Regular',
+  secondaryBold: 'SecondaryFont-Bold',
+  secondarySemiBold: 'SecondaryFont-SemiBold',
 };
 ```
 
@@ -96,9 +96,9 @@ export const shadows = {
 };
 
 export const gradients = {
-  primary: ['#D80B8C', '#FCAF17'],
-  google: ['#2E5CA2', '#133466'],
-  blue: ['#2972E2', '#1558C0'],
+  primary: ['#GRADIENT_START', '#GRADIENT_END'],
+  google: ['#GOOGLE_START', '#GOOGLE_END'],
+  blue: ['#BLUE_START', '#BLUE_END'],
 };
 ```
 

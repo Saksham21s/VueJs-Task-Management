@@ -17,7 +17,7 @@ sequenceDiagram
     App->>AuthStore: hydrate()
 
     AuthStore->>SecureStore: getItemAsync('auth_token')
-    AuthStore->>AsyncStorage: getItem('lita_user')
+    AuthStore->>AsyncStorage: getItem('cached_user')
 
     alt Token found
         SecureStore-->>AuthStore: Token
@@ -83,7 +83,7 @@ const hydrate = async () => {
   try {
     const [savedToken, savedUser] = await Promise.all([
       SecureStore.getItemAsync('auth_token'),
-      AsyncStorage.getItem('lita_user'),
+      AsyncStorage.getItem('cached_user'),
     ]);
 
     if (savedToken) {
@@ -147,7 +147,7 @@ const refreshProfile = async () => {
     if (res.data?.status && res.data?.data) {
       const userData = res.data.data;
       setUserState(userData);
-      await AsyncStorage.setItem('lita_user', JSON.stringify(userData));
+      await AsyncStorage.setItem('cached_user', JSON.stringify(userData));
       return userData;
     }
   } catch (err) {

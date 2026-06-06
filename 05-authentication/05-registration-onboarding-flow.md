@@ -30,7 +30,7 @@ The user sets up their public profile with personal information.
 - Gender (dropdown selection)
 - Location (searchable dropdown)
 
-**API endpoint:** `POST /v3/auth/profile/customize/{userId}`
+**API endpoint:** `POST /api/auth/profile/customize/{userId}`
 
 ```typescript
 const useProfileForm = (userId: string) => {

@@ -302,7 +302,7 @@ flowchart TD
 The app includes a periodic cache purge that runs on every app start. Every 48 hours, all TanStack Query caches are cleared to prevent stale data accumulation.
 
 ```typescript
-const CACHE_BUST_KEY = 'LITA_LAST_CACHE_PURGE';
+const CACHE_BUST_KEY = 'CACHE_PURGE_TIMESTAMP';
 const PURGE_INTERVAL = 1000 * 60 * 60 * 48; // 48 hours
 
 useEffect(() => {
